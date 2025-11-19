@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 32px;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.header  p {
+    font-size: 18px;
+    padding-block: 16px 40px;
+    color: #e2e8f0;
+    width: 600px;
+    padding-inline: 42px;
+}
+
+.search-placeholder {
+    width: 100%;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+input {
+    outline: none;
+    padding: 16px 32px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border: none;
+    width: 420px;
+    font-size: 18px;
+    background: #1e293b;
+    height: 52px;
+    color: #e2e8f0;
+}
+
+input:focus {
+    background: #1e293b;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important; /* Replace #FFFFFF with your desired color */
+    transition: background-color 9999s ease-out 9999s; /* Optional: adds a very long transition delay to ensure the color stays */
+    -webkit-text-fill-color: #e2e8f0 !important; /* Optional: also override text color if needed */
+}
+
+
+button {
+    border: none;
+    outline: none;
+    background: #3b82f6;
+    color: #e2e8f0;
+    height: 52px;
+}
+
+button:hover {
+    background: #2563eb;
+    transition: background 0.3s ease;
+}
+
+#clear-btn {
+    font-size: 18px;
+    background: #1e293b;
+    padding: 16px ;
+    height: 52px;
+    width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+#searchButton {
+    padding: 16px 32px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.search-result {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 16px 10%;
+    gap: 48px;
+    width: 100%;
+}
+
+.search-result > p {
+    width: 100%;
+    text-align: center;
+}
+
+.movie-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    cursor: pointer;
+    text-align: start;
+    background: #1e293b;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.movie-poster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+}
+
+.movie-poster img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.movie-poster > span {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: white;
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #1e293b;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 24px;
+    position: relative;
+    max-width: 800px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 16px; 
+    right: 24px;
+    font-size: 48px;
+    cursor: pointer;
+}
+
+.modal-body {
+    display: flex;
+    gap: 32px;
+}
+
+.modal-body img {
+    width: 300px;
+    border-radius: 8px;
+}
+
+.modal-body .details-info {
+    padding: 16px;
+}
+
+.modal-body .details-info h2 {
+    font-size: 28px;
+    margin-bottom: 32px;
+}   
+
+.modal-body .details-info p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0;
+        gap: 24px;
+    }
+
+    .header p {
+        width: 100%;
+        font-size: 16px;
+        padding-inline: 16px;
+    }
+
+    .search-placeholder {
+        width: 100%;
+    }
+
+    input {
+        font-size: 18px;
+        padding: 8px 16px;
+        width: 100%;
+    }
+
+    #searchButton {
+        font-size: 18px;
+        padding: 8px 16px;
+    }
+
+    .search-result {
+        padding: 2%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+    }
+
+    .modal {
+        align-items: flex-start;
+        padding-top: 48px;
+    }
+
+    .modal-content {
+        padding: 8px;
+        width: 90%;
+        overflow: auto;
+        max-height: 90vh;
+    }
+
+    .close-btn {
+        position: relative;
+        width: 100%;
+        text-align: end;
+    }
+
+    .movie-poster img {
+        height: 240px;
+    }
+
+    .movie-poster > span {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .movie-card h2 {
+        font-size: 16px;
+    }
+
+    .modal-body {
+        flex-direction: column;
+        align-items: center;
+        width: 90vw;
+    }
+
+    .modal-content {
+        max-width: 90vw;
+    }
+
+    .modal-body img {
+        width: 80%;
+    }
+
+    .modal-body .details-info {
+        width: 90vw;
+        flex: 1;
+        padding: 16px;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .modal-body .details-info p,
+    .modal-body .details-info h2 {
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+}
