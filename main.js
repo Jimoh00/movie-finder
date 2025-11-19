@@ -18,7 +18,9 @@ searchBtn.addEventListener("click", () => {
     searchTerm = searchInput.value;
 
     if (searchTerm === " ") {
-        searchResult.innerHTML =`
+        const resultContainer = document.getElementById("result-container");
+
+        resultContainer.innerHTML =`
             <p> No Result found </p>
         `
     } else {

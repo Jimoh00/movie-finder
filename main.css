@@ -107,6 +107,13 @@ button:hover {
     font-size: 18px;
 }
 
+#result-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
 .search-result {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
